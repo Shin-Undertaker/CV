@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV – Jesús Malagón Sánchez</title>
+<style>
+  @page { size: 8.5in 11in; margin: 0; }
+  :root {
+    --side: #3a69b3;
+    --navy: #123b7c;
+    --ink: #1c2b45;
+    --text: #3a4559;
+    --line: #c9d3e3;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #e9edf3; }
+  body {
+    font-family: "Montserrat", "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 8.5in; height: 11in;
+    margin: 0 auto;
+    background: #fff;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ---------- Barra lateral ---------- */
+  .side {
+    width: 2.75in;
+    background: var(--side);
+    color: #fff;
+    padding: 0.42in 0.32in 0.3in;
+    flex-shrink: 0;
+  }
+  .photo {
+    width: 1.55in; height: 1.55in;
+    border-radius: 50%;
+    margin: 0 auto 0.26in;
+    border: 4px solid #fff;
+    background: linear-gradient(145deg, #5f8bd0, #1e4a95);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 40px; font-weight: 700; letter-spacing: 2px;
+    overflow: hidden;
+  }
+  .photo img { width: 100%; height: 100%; object-fit: cover; }
+  .side h2 {
+    font-size: 12.5px; letter-spacing: 1.2px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 9px;
+  }
+  .side section { padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1.5px solid #fff; }
+  .side section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .contact-item { display: flex; align-items: center; gap: 9px; margin-bottom: 8px; font-size: 8.6px; word-break: break-all; line-height: 1.3; }
+  .ico {
+    width: 20px; height: 20px; border-radius: 50%; background: #fff; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ico svg { width: 11px; height: 11px; fill: var(--side); }
+  .side ul { list-style: none; }
+  .side li { font-size: 9px; line-height: 1.35; margin-bottom: 4px; padding-left: 12px; position: relative; }
+  .side li::before { content: ""; position: absolute; left: 2px; top: 5px; width: 4px; height: 4px; border-radius: 50%; background: #fff; }
+  .edu { font-size: 9px; line-height: 1.4; }
+  .edu strong { display: block; font-size: 9.6px; margin-bottom: 2px; }
+  .edu span { display: block; opacity: .92; }
+
+  /* ---------- Columna principal ---------- */
+  .main { flex: 1; display: flex; flex-direction: column; }
+  .head {
+    background: var(--navy); color: #fff;
+    height: 1.28in; margin-top: 0.22in;
+    padding: 0 0.38in;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .head h1 { font-size: 29px; font-weight: 700; line-height: 1.1; letter-spacing: .2px; }
+  .head p { font-size: 12.5px; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; color: #d4def0; font-weight: 500; }
+  .body { padding: 0.22in 0.38in 0.25in 0.3in; }
+  .body h2 { margin-top: 2px;
+    color: var(--navy); font-size: 12.3px; letter-spacing: 1px; text-transform: uppercase;
+    font-weight: 700; margin-bottom: 7px;
+  }
+  .block { margin-bottom: 15px; }
+  .block.rule { padding-bottom: 14px; border-bottom: 1.5px solid var(--navy); }
+  .about p { font-size: 10px; line-height: 1.55; text-align: justify; margin-bottom: 4px; }
+  .about p:last-child { margin-bottom: 0; }
+
+  .timeline { position: relative; padding-left: 17px; }
+  .timeline::before {
+    content: ""; position: absolute; left: 4px; top: 6px; bottom: 0; width: 1.5px; background: var(--navy);
+  }
+  .item { position: relative; margin-bottom: 8px; }
+  .item:last-child { margin-bottom: 0; }
+  .item::before {
+    content: ""; position: absolute; left: -17px; top: 3px;
+    width: 9px; height: 9px; border-radius: 50%; background: var(--navy);
+  }
+  .item h3 { font-size: 11.5px; color: var(--navy); font-weight: 700; }
+  .item .sub { font-size: 9.4px; color: #5a6578; margin: 1px 0 3px; }
+  .item ul { list-style: none; }
+  .item li { font-size: 9.6px; line-height: 1.5; padding-left: 9px; position: relative; }
+  .item li::before { content: "•"; position: absolute; left: 0; color: var(--navy); }
+  .item p { font-size: 8.5px; line-height: 1.42; }
+
+  .tech { display: grid; grid-template-columns: 1fr 1fr; gap: 7px 16px; }
+  .tech h4 { font-size: 10.5px; color: var(--navy); margin-bottom: 2px; font-weight: 700; }
+  .tech ul { list-style: none; }
+  .tech li { font-size: 9.4px; line-height: 1.5; padding-left: 9px; position: relative; }
+  .tech li::before { content: "•"; position: absolute; left: 0; color: var(--navy); }
+
+  @media screen { .page { margin: 24px auto; box-shadow: 0 6px 30px rgba(20,40,80,.18); } }
+  @media print { html, body { background: #fff; } .page { margin: 0; box-shadow: none; } }
+  @media screen and (max-width: 8.6in) {
+    .page { width: 100%; height: auto; flex-direction: column; }
+    .side { width: 100%; }
+    .head { margin-top: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== BARRA LATERAL ===== -->
+  <aside class="side">
+    <div class="photo"><img src="data:image/jpeg;base64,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" alt="Foto de Jesús Malagón Sánchez"></div>
+
+    <section>
+      <h2>Contacto</h2>
+      <div class="contact-item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></span>
+        <span>413 115 0435</span>
+      </div>
+      <div class="contact-item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V7H4zm16 10V10l-8 5-8-5v7h16z"/></svg></span>
+        <span>malagonj440@gmail.com</span>
+      </div>
+      <div class="contact-item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.83 1.18 3.09 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></span>
+        <span>github.com/Shin-Undertaker/CISME</span>
+      </div>
+      <div class="contact-item">
+        <span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span>
+        <span>Guanajuato, México</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Habilidades</h2>
+      <ul>
+        <li>Pensamiento lógico y analítico</li>
+        <li>Resolución de problemas</li>
+        <li>Aprendizaje autónomo</li>
+        <li>Adaptabilidad</li>
+        <li>Trabajo en equipo</li>
+        <li>Comunicación interpersonal</li>
+        <li>Organización</li>
+        <li>Responsabilidad y compromiso</li>
+        <li>Interés por la investigación y la innovación tecnológica</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Idiomas</h2>
+      <ul>
+        <li>Español: nativo</li>
+        <li>Inglés: básico</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Intereses profesionales</h2>
+      <ul>
+        <li>Automatización industrial</li>
+        <li>Desarrollo de software</li>
+        <li>Sistemas embebidos</li>
+        <li>Electrónica y sistemas de control</li>
+        <li>Robótica</li>
+        <li>Innovación y desarrollo tecnológico</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Formación académica</h2>
+      <div class="edu">
+        <strong>Ingeniería en Mecatrónica</strong>
+        <span>Tecnológico Nacional de México – Campus Celaya</span>
+        <span>En curso</span>
+      </div>
+    </section>
+  </aside>
+
+  <!-- ===== COLUMNA PRINCIPAL ===== -->
+  <main class="main">
+    <header class="head">
+      <h1>Jesús Malagón Sánchez</h1>
+      <p>Estudiante de Ingeniería en Mecatrónica</p>
+    </header>
+
+    <div class="body">
+      <section class="block rule about">
+        <h2>Perfil profesional</h2>
+        <p>Estudiante de Ingeniería en Mecatrónica en el Tecnológico Nacional de México, campus Celaya, interesado en la programación, electrónica, automatización y desarrollo tecnológico.</p>
+        <p>Cuento con conocimientos fundamentales de programación en C++ y Python, electrónica básica y desarrollo de proyectos académicos con Arduino.</p>
+        <p>Poseo experiencia laboral en atención al cliente dentro de un negocio familiar, donde he desarrollado habilidades de comunicación, responsabilidad, organización y trabajo en equipo.</p>
+        <p>Me caracterizo por mi pensamiento analítico, disposición para aprender, capacidad de adaptación y compromiso con mi desarrollo académico y profesional. Busco oportunidades que me permitan adquirir experiencia, fortalecer mis conocimientos y contribuir al desarrollo de soluciones tecnológicas.</p>
+      </section>
+
+      <section class="block">
+        <h2>Experiencia laboral</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3>Mesero</h3>
+            <div class="sub">Negocio familiar · Experiencia laboral informal</div>
+            <ul>
+              <li>Atención y servicio a clientes.</li>
+              <li>Toma y seguimiento de pedidos.</li>
+              <li>Organización y limpieza del área de servicio.</li>
+              <li>Apoyo en las actividades y operaciones del establecimiento.</li>
+              <li>Colaboración en el trabajo diario del negocio.</li>
+              <li>Desarrollo de habilidades de comunicación, responsabilidad y trabajo bajo presión.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>Proyectos académicos</h2>
+        <div class="timeline">
+          <div class="item">
+            <h3>Sistema de semáforo con Arduino</h3>
+            <div class="sub">Proyecto académico de programación y electrónica</div>
+            <ul>
+              <li>Desarrollo de una secuencia automatizada de luces.</li>
+              <li>Implementación de instrucciones de control.</li>
+              <li>Aplicación de conocimientos básicos de Arduino.</li>
+              <li>Documentación y presentación técnica del proyecto.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="block" style="margin-bottom:0">
+        <h2>Conocimientos técnicos</h2>
+        <div class="tech">
+          <div>
+            <h4>Programación</h4>
+            <ul>
+              <li>Fundamentos de C++ y Python</li>
+              <li>Estructuras condicionales y ciclos</li>
+              <li>Manejo básico de arreglos y estructuras de control</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Electrónica y automatización</h4>
+            <ul>
+              <li>Circuitos eléctricos en serie y paralelo</li>
+              <li>Conocimientos básicos de electrónica</li>
+              <li>Introducción a microcontroladores Arduino</li>
+              <li>Implementación de secuencias de control</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Software y herramientas</h4>
+            <ul>
+              <li>CLion</li>
+              <li>Git y GitHub</li>
+              <li>Entornos de desarrollo de programación</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Fundamentos académicos</h4>
+            <ul>
+              <li>Álgebra</li>
+              <li>Cálculo diferencial</li>
+              <li>Metrología</li>
+              <li>Fundamentos de ingeniería</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+</body>
+</html>
